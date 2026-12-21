@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lekha</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#030303;color:#ededed;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.container{max-width:800px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;background:rgba(10,10,10,0.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:100px;padding:8px 16px;display:flex;align-items:center;gap:16px}
+nav img{width:20px;height:20px;border-radius:50%}
+nav .brand{font-weight:600;font-size:14px}
+nav a{font-size:13px;color:#888;transition:color .2s}
+nav a:hover{color:#fff}
+nav .cta{background:#fff;color:#000;padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600}
+
+/* HERO */
+.hero{padding:160px 0 80px;text-align:center}
+.hero h1{font-size:clamp(36px,6vw,56px);font-weight:700;letter-spacing:-0.02em;margin-bottom:16px}
+.hero p{color:#888;font-size:16px;max-width:480px;margin:0 auto 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:100px;font-weight:600;font-size:14px;transition:all .2s}
+.btn-primary{background:#fff;color:#000}
+.btn-primary:hover{background:#e5e5e5}
+.btn-ghost{border:1px solid rgba(255,255,255,0.1);color:#fff}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.3)}
+
+/* EXAMPLES */
+.examples{padding:60px 0}
+.examples h2{font-size:24px;font-weight:600;margin-bottom:32px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:20px;cursor:pointer;transition:all .2s}
+.card:hover{border-color:rgba(255,255,255,0.15);transform:translateY(-2px)}
+.card .tag{font-size:11px;font-weight:600;text-transform:uppercase;color:#22c55e;margin-bottom:8px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.card p{font-size:13px;color:#888;margin-bottom:12px}
+.card code{display:block;background:#000;border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#888;line-height:1.5}
+
+/* FEATURES */
+.features{padding:60px 0;border-top:1px solid rgba(255,255,255,0.06)}
+.features h2{font-size:24px;font-weight:600;margin-bottom:32px;text-align:center}
+.feat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.feat{padding:16px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px}
+.feat h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.feat p{font-size:12px;color:#888}
+
+/* FOOTER */
+footer{padding:40px 0;text-align:center;color:#555;font-size:12px;border-top:1px solid rgba(255,255,255,0.06)}
+</style>
+</head>
+<body>
+
+<nav>
+  <img src="logo.png" alt="">
+  <span class="brand">Lekha</span>
+  <a href="#examples">Examples</a>
+  <a href="#features">Features</a>
+  <a href="index.html" class="cta">Open App</a>
+</nav>
+
+<div class="container">
+
+  <section class="hero">
+    <h1>Your notes. Encrypted. Yours.</h1>
+    <p>Markdown notes with charts, graphs, AI summaries. Export to .md anytime. No lock-in.</p>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <a href="index.html" class="btn btn-primary">Open App</a>
+      <a href="#examples" class="btn btn-ghost">See Examples</a>
+    </div>
+  </section>
+
+  <section class="examples" id="examples">
+    <h2>Start with a template</h2>
+    <div class="grid">
+      <div class="card" onclick="location.href='index.html?tpl=journal'">
+        <div class="tag">Journal</div>
+        <h3>Daily thoughts</h3>
+        <p>Auto-continues lists. Encrypts on save.</p>
+        <code># 2026-12-19<br><br>## Goals<br>- Ship V2.1</code>
+      </div>
+      <div class="card" onclick="location.href='index.html?tpl=meeting'">
+        <div class="tag" style="color:#3b82f6">Meeting</div>
+        <h3>Team sync</h3>
+        <p>Checklists and action items.</p>
+        <code>- [x] Review PR<br>- [ ] Ship fix</code>
+      </div>
+      <div class="card" onclick="location.href='index.html?tpl=code'">
+        <div class="tag" style="color:#a855f7">Code</div>
+        <h3>Dev notes</h3>
+        <p>Syntax-highlighted blocks.</p>
+        <code>```js<br>app.launch()<br>```</code>
+      </div>
+      <div class="card" onclick="location.href='index.html?tpl=blank'">
+        <div class="tag" style="color:#f97316">Chart</div>
+        <h3>Data viz</h3>
+        <p>Embed charts in notes.</p>
+        <code>```chart<br>{"title":"Rev"}<br>```</code>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>Features</h2>
+    <div class="feat-list">
+      <div class="feat"><h4>E2E Encryption</h4><p>AES-256-GCM. Zero-knowledge.</p></div>
+      <div class="feat"><h4>Charts & Graphs</h4><p>Visual builders, plain markdown.</p></div>
+      <div class="feat"><h4>AI Summaries</h4><p>One-click via Groq.</p></div>
+      <div class="feat"><h4>Export .zip</h4><p>Plain .md files. No lock-in.</p></div>
+      <div class="feat"><h4>Real-Time Sync</h4><p>Multi-device via Supabase.</p></div>
+      <div class="feat"><h4>Drag & Drop</h4><p>Folders and files.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>Built by Harun · 2026 HYNAWEB</footer>
+
+<script>
+// Boarding: if signed in, show examples first
+for (const key of Object.keys(localStorage)) {
+  if (key.startsWith('sb-') && key.endsWith('-auth-token')) {
+    try {
+      const d = JSON.parse(localStorage.getItem(key));
+      if (d?.currentUser) {
+        document.getElementById('examples').scrollIntoView({behavior:'smooth'});
+        break;
+      }
+    } catch(e){}
+  }
+}
+</script>
+
+</body>
+</html>

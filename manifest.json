@@ -1,0 +1,14 @@
+{
+  "name": "Lekha",
+  "short_name": "Lekha",
+  "description": "End-to-end encrypted markdown notes with charts, graphs, and AI. Built by a solo founder.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "any",
+  "icons": [
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["productivity", "utilities"]
+}
