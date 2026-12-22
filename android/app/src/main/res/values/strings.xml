@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lekha</string>
+    <string name="title_activity_main">Lekha</string>
+    <string name="package_name">com.hynaweb.lekha</string>
+    <string name="custom_url_scheme">com.hynaweb.lekha</string>
+</resources>
