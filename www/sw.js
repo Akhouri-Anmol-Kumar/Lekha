@@ -1,4 +1,4 @@
-const CACHE = 'markbase-v2.1';
+const CACHE = 'lekha';
 const ASSETS = ['/index.html', '/logo.png', '/manifest.json'];
 
 self.addEventListener('install', e => {
@@ -11,5 +11,10 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.url.includes('supabase') || e.request.url.includes('jsdelivr')) return;
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  if (e.request.method !== 'GET') return;
+  // Network first, so updates arrive; cache is the offline fallback.
+  e.respondWith(fetch(e.request).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+    return res;
+  }).catch(() => caches.match(e.request)));
 });
