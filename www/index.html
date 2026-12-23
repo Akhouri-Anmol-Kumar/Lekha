@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Lekha</title>
+<title>Lekha V2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
@@ -374,19 +374,6 @@ body[data-theme="light"] .theme-toggle .moon { transform: rotate(0deg) scale(1);
 .topbar-row, #format-bar { margin: 0 !important; padding: 8px 0 !important; }
 #editor, #preview { margin-top: 0 !important; padding-top: 0 !important; }
 
-/* Micro-interactions */
-.btn-new,.btn-download-all{position:relative;overflow:hidden}
-.btn-new:active,.btn-download-all:active{scale:.97}
-.btn-download-all svg{transition:translate .2s cubic-bezier(.34,1.56,.64,1)}
-.btn-download-all:hover svg{translate:0 -1px}
-.btn-download-all.done{border-color:var(--green)}
-.btn-download-all.done svg{stroke:var(--green);animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
-.btn-download-all .tick{fill:none;stroke-dasharray:1;animation:draw .45s .1s ease-out both}
-.btn-download-all.done::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--green) 28%,transparent) 50%,transparent 65%);animation:sweep .8s ease-out both;pointer-events:none}
-@keyframes pop{from{scale:.3}to{scale:1}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes sweep{from{translate:-100% 0}to{translate:100% 0}}
-@media (prefers-reduced-motion:reduce){.btn-download-all.done svg,.btn-download-all .tick{animation:none}.btn-download-all.done::after{display:none}}
 </style>
 
 <script>
@@ -937,8 +924,7 @@ window.addEventListener('load',function(){
     }
     async function shareNote(){if(!currentNoteId){snackbar('Open a note','err');return;}const title=titleInput.value||'Untitled';const text=editor.value;if(navigator.share){try{await navigator.share({title:title+' — Lekha',text});snackbar('Shared!','ok');}catch(e){if(e.name!=='AbortError')fallbackShare(title,text);}}else fallbackShare(title,text);}
     function fallbackShare(title,text){const blob=new Blob([text],{type:'text/markdown'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=title+'.md';a.click();URL.revokeObjectURL(url);snackbar('Downloaded','ok');}
-    function celebrate(id){const b=$(id);if(!b||b.classList.contains('done'))return;const s=b.querySelector('svg'),old=s.innerHTML;s.innerHTML='<polyline class="tick" points="4 12.5 9.5 18 20 6.5" pathLength="1"/>';b.classList.add('done');setTimeout(()=>{s.innerHTML=old;b.classList.remove('done');},1600);}
-    async function downloadAllNotes(){if(!currentUser||!userPassword)return;snackbar('Preparing...','ok');const{data,error}=await supabase.from('notes').select('*').eq('is_deleted',false).order('updated_at',{ascending:false});if(error){console.error('Fetch error:', error); if(!error.message.includes('relation')) snackbar('Fetch failed','err'); allNotes=[]; renderList([], ''); return;}let md='# Lekha Export\n\n'+new Date().toISOString()+'\n\n---\n\n';for(const note of data){const dec=await cryptoUtils.decrypt(note.content||'',userPassword);if(dec!==null){md+='## '+note.title+'\nFolder: '+(note.folder_path||'/')+'\n\n'+dec+'\n\n---\n\n';}}const blob=new Blob([md],{type:'text/markdown'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='lekha-'+Date.now()+'.md';a.click();URL.revokeObjectURL(url);celebrate('download-all-btn');snackbar('Downloaded!','ok');}
+    async function downloadAllNotes(){if(!currentUser||!userPassword)return;snackbar('Preparing...','ok');const{data,error}=await supabase.from('notes').select('*').eq('is_deleted',false).order('updated_at',{ascending:false});if(error){console.error('Fetch error:', error); if(!error.message.includes('relation')) snackbar('Fetch failed','err'); allNotes=[]; renderList([], ''); return;}let md='# Lekha Export\n\n'+new Date().toISOString()+'\n\n---\n\n';for(const note of data){const dec=await cryptoUtils.decrypt(note.content||'',userPassword);if(dec!==null){md+='## '+note.title+'\nFolder: '+(note.folder_path||'/')+'\n\n'+dec+'\n\n---\n\n';}}const blob=new Blob([md],{type:'text/markdown'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='markbase-'+Date.now()+'.md';a.click();URL.revokeObjectURL(url);snackbar('Downloaded!','ok');}
 
     // Trash
     $('trash-btn').addEventListener('click',async()=>{showTrash=!showTrash;$('trash-btn').classList.toggle('on',showTrash);if(showTrash){const l=$('folder-loading');if(l)l.style.display='flex';const{data,error}=await supabase.from('notes').select('id,title,updated_at,folder_path,is_pinned,tags,is_deleted').eq('is_deleted',true).order('updated_at',{ascending:false});if(l)l.style.display='none';if(error){snackbar('Fetch trash failed','err');return;}renderTrashList(data||[]);}else fetchNotes();});
@@ -1016,7 +1002,6 @@ window.addEventListener('load',function(){
         const a = document.createElement('a');
         a.href = url; a.download = 'lekha-vault-' + Date.now() + '.zip'; a.click();
         URL.revokeObjectURL(url);
-        celebrate('export-zip-btn');
         snackbar('Vault exported!', 'ok');
     };
 
@@ -1229,7 +1214,7 @@ window.addEventListener('load',function(){
     }
 
     
-    // === FEATURES ===
+    // === V2.3 FEATURES ===
     
     // 1. Command Palette (Ctrl+K)
     const cmdActions = [

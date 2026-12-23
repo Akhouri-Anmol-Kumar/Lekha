@@ -51,11 +51,6 @@ nav .cta{background:#fff;color:#000;padding:6px 16px;border-radius:100px;font-si
 
 /* FOOTER */
 footer{padding:40px 0;text-align:center;color:#555;font-size:12px;border-top:1px solid rgba(255,255,255,0.06)}
-.btn:active{transform:scale(.96)}
-#headline .c{position:relative;display:inline-block}
-#headline .c.locked{color:transparent}
-#headline .c.locked::after{content:attr(data-g);position:absolute;left:50%;transform:translateX(-50%);color:#22c55e;font-family:ui-monospace,monospace;font-size:.85em}
-#headline .w{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -71,7 +66,7 @@ footer{padding:40px 0;text-align:center;color:#555;font-size:12px;border-top:1px
 <div class="container">
 
   <section class="hero">
-    <h1 id="headline" aria-label="Your notes. Encrypted. Yours.">Your notes. Encrypted. Yours.</h1>
+    <h1>Your notes. Encrypted. Yours.</h1>
     <p>Markdown notes with charts, graphs, AI summaries. Export to .md anytime. No lock-in.</p>
     <div style="display:flex;gap:12px;justify-content:center">
       <a href="index.html" class="btn btn-primary">Open App</a>
@@ -86,7 +81,7 @@ footer{padding:40px 0;text-align:center;color:#555;font-size:12px;border-top:1px
         <div class="tag">Journal</div>
         <h3>Daily thoughts</h3>
         <p>Auto-continues lists. Encrypts on save.</p>
-        <code># 2026-12-19<br><br>## Goals<br>- Ship the editor</code>
+        <code># 2026-12-19<br><br>## Goals<br>- Ship V2.1</code>
       </div>
       <div class="card" onclick="location.href='index.html?tpl=meeting'">
         <div class="tag" style="color:#3b82f6">Meeting</div>
@@ -123,42 +118,9 @@ footer{padding:40px 0;text-align:center;color:#555;font-size:12px;border-top:1px
 
 </div>
 
-<footer>Built by HynaWeb · 2026</footer>
+<footer>Built by Harun · 2026 HYNAWEB</footer>
 
 <script>
-// Headline decrypts into view. Real letters keep their width, so nothing shifts.
-(() => {
-  const h = document.getElementById('headline');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const glyphs = 'ABCDEF0123456789#$%&*+=?';
-  const rand = () => glyphs[Math.random() * glyphs.length | 0];
-  const chars = [];
-  const words = h.textContent.split(' ');
-  h.textContent = '';
-  words.forEach((word, i) => {
-    const w = document.createElement('span');
-    w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-    for (const ch of word) {
-      const c = document.createElement('span');
-      c.className = 'c locked'; c.textContent = ch; c.dataset.g = rand();
-      w.append(c); chars.push(c);
-    }
-    h.append(w, i < words.length - 1 ? ' ' : '');
-  });
-  let start, last = 0;
-  requestAnimationFrame(function tick(t) {
-    start ??= t;
-    const open = Math.floor((t - start - 250) / 40);
-    const swap = t - last > 60;
-    if (swap) last = t;
-    chars.forEach((c, i) => {
-      if (i < open) c.classList.remove('locked');
-      else if (swap) c.dataset.g = rand();
-    });
-    if (open < chars.length) requestAnimationFrame(tick);
-  });
-})();
-
 // Boarding: if signed in, show examples first
 for (const key of Object.keys(localStorage)) {
   if (key.startsWith('sb-') && key.endsWith('-auth-token')) {
